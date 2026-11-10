@@ -1,0 +1,12 @@
+# Simulation outputs
+sim/*.vcd
+sim/*.vcd.gz
+sim/*_sim
+sim/*.out
+
+# Temporary files
+*.log
+*.tmp
+
+# Editor files
+.vscode/
