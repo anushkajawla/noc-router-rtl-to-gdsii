@@ -10,3 +10,6 @@ sim/*.out
 
 # Editor files
 .vscode/
+
+# All generated simulation files
+sim/*
