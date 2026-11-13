@@ -13,3 +13,8 @@ sim/*.out
 
 # All generated simulation files
 sim/*
+
+# Generated regression reports
+reports/logs/
+reports/results.tsv
+reports/index.html
