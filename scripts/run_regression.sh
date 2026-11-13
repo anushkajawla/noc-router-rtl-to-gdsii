@@ -68,6 +68,7 @@ run_test round_robin_arbiter tb_round_robin_arbiter rtl/round_robin_arbiter.sv t
 run_test switch_allocator tb_switch_allocator rtl/switch_allocator.sv tb/tb_switch_allocator.sv
 run_test crossbar tb_crossbar rtl/crossbar.sv tb/tb_crossbar.sv
 run_test crossbar_param tb_crossbar_param rtl/crossbar.sv tb/tb_crossbar_param.sv
+run_test noc_router tb_noc_router rtl/fifo.sv rtl/input_buffer.sv rtl/routing_unit.sv rtl/route_request_unit.sv rtl/switch_allocator.sv rtl/crossbar.sv rtl/noc_router.sv tb/tb_noc_router.sv
 
 echo
 echo "========================================"
