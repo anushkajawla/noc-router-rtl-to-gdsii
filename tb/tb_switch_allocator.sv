@@ -272,6 +272,47 @@ module tb_switch_allocator;
 
         check_grant_constraints();
 
+        // Test 7: Both VCs of one input must alternate under sustained requests.
+        // Reset pointers so VC0 has the initial priority.
+        @(negedge clk);
+        rst_n = 0;
+        vc_req = '0;
+        out_ready = '0;
+
+        repeat (2) @(posedge clk);
+        @(negedge clk);
+        rst_n = 1;
+
+        vc_req = '0;
+        vc_req[0] = 1'b1; // Input 0, VC0
+        vc_req[1] = 1'b1; // Input 0, VC1
+        vc_out[0] = 3;
+        vc_out[1] = 3;
+        out_ready = '1;
+
+        for (k = 0; k < 6; k = k + 1) begin
+            expected_grant = (k % 2 == 0)
+                           ? 10'b0000000001
+                           : 10'b0000000010;
+
+            #1;
+            tests = tests + 1;
+
+            if (vc_grant === expected_grant)
+                $display("PASS: VC fairness cycle %0d - VC%0d wins",
+                         k, k % 2);
+            else begin
+                $display("FAIL: VC fairness cycle %0d", k);
+                $display("Expected = %b, Actual = %b",
+                         expected_grant, vc_grant);
+                errors = errors + 1;
+            end
+
+            check_grant_constraints();
+            @(posedge clk);
+            #1;
+        end
+
         $display("-----------------------------");
         $display("Tests: %0d", tests);
         $display("Errors: %0d", errors);

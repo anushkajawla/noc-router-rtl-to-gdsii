@@ -71,6 +71,7 @@ run_test crossbar tb_crossbar rtl/crossbar.sv tb/tb_crossbar.sv
 run_test crossbar_param tb_crossbar_param rtl/crossbar.sv tb/tb_crossbar_param.sv
 run_test noc_router tb_noc_router rtl/fifo.sv rtl/input_buffer.sv rtl/routing_unit.sv rtl/route_request_unit.sv rtl/route_reservation.sv rtl/switch_allocator.sv rtl/crossbar.sv rtl/noc_router.sv tb/tb_noc_router.sv
 run_test noc_router_multiflit tb_noc_router_multiflit rtl/fifo.sv rtl/input_buffer.sv rtl/routing_unit.sv rtl/route_request_unit.sv rtl/route_reservation.sv rtl/switch_allocator.sv rtl/crossbar.sv rtl/noc_router.sv tb/tb_noc_router_multiflit.sv
+run_test noc_router_advanced tb_noc_router_advanced rtl/fifo.sv rtl/input_buffer.sv rtl/routing_unit.sv rtl/route_request_unit.sv rtl/route_reservation.sv rtl/switch_allocator.sv rtl/crossbar.sv rtl/noc_router.sv tb/tb_noc_router_advanced.sv
 
 echo
 echo "========================================"
