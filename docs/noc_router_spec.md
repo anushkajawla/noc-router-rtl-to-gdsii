@@ -84,20 +84,48 @@ Outputs:
 
 ## 6. Current Implementation Scope
 
-The current integration supports single-flit transfers and
-header/single-flit route selection.
+The integrated router supports single-flit and multi-flit packet
+forwarding using two virtual channels per physical input.
 
-Route reservation state is not yet implemented. The current
-top-level integration ties `route_locked` and `locked_out` to
-zero. Consequently, body and tail flits do not yet retain a
-previously allocated output route.
+### 6.1 Flit Types
 
-A future route reservation tracker is required for correct
-multi-flit wormhole packet forwarding.
+The two-bit flit type field is located at bits [27:26].
 
-The implementation uses two virtual channels per input.
-Although some module parameters are configurable, the current
-input-buffer interface exposes exactly two VCs.
+| Type | Encoding | Behavior |
+|------|----------|----------|
+| HEADER | 00 | Calculates the XY route and establishes a reservation |
+| BODY | 01 | Uses the previously reserved output |
+| TAIL | 10 | Uses the reserved output and releases it after transfer |
+| SINGLE | 11 | Calculates the XY route without establishing a reservation |
+
+The destination coordinates are stored in bits [31:30] (X)
+and [29:28] (Y).
+
+### 6.2 Route Reservation
+
+The `route_reservation` module tracks packet ownership per input VC.
+
+- A successfully transferred HEADER reserves its granted output.
+- BODY flits continue using the reserved output.
+- A successfully transferred TAIL releases the reservation.
+- A flit that is not transferred does not change reservation state.
+- A VC holding a reservation is allowed to continue using its output.
+- Other VCs requesting an already reserved output are blocked.
+- Independent VCs may hold reservations for different outputs.
+- Reset clears all reservation state.
+
+Reservation state changes only on a successful allocator grant.
+This preserves packet routing during output backpressure.
+
+### 6.3 Implementation Limitations
+
+- The current input-buffer interface exposes exactly two VCs.
+- The switch allocator uses a two-stage greedy round-robin policy;
+  it does not implement maximum matching.
+- Route reservation protects output ownership but does not by
+  itself guarantee deadlock freedom. The routing and network
+  topology assumptions must also be considered.
+- The current design uses deterministic XY routing.
 
 ## 7. Verification
 

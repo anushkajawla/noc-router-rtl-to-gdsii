@@ -47,12 +47,11 @@ module noc_router #(
     // The routing unit produces a packed destination array.
     logic [2:0] allocator_vc_out [NUM_REQ-1:0];
 
-    // Temporary: route reservation is not implemented yet.
+    // Route reservation state and allocator request protection.
     logic [NUM_REQ-1:0] route_locked;
     logic [NUM_REQ-1:0][2:0] locked_out;
-
-    assign route_locked = '0;
-    assign locked_out   = '0;
+    logic [NUM_REQ-1:0] request_allowed;
+    logic [NUM_REQ-1:0] allocator_vc_req;
 
     // ------------------------------------------------
     // 3. Instantiate one dual-VC input buffer per port
@@ -119,6 +118,33 @@ module noc_router #(
         .vc_out(route_vc_out)
     );
 
+    // ------------------------------------------------
+    // 5. Track packet routes and protect reserved outputs
+    // ------------------------------------------------
+
+    route_reservation #(
+        .DATA_WIDTH(DATA_WIDTH),
+        .NUM_PORTS(NUM_PORTS),
+        .NUM_VCS(NUM_VCS),
+        .NUM_REQ(NUM_REQ)
+    ) route_reservation_inst (
+        .clk(clk),
+        .rst_n(rst_n),
+
+        .vc_out(route_vc_out),
+        .vc_data(vc_data),
+
+        .vc_grant(vc_grant),
+        .grant_out(grant_out),
+
+        .route_locked(route_locked),
+        .locked_out(locked_out),
+        .request_allowed(request_allowed)
+    );
+
+    // Only requests targeting available outputs reach the allocator.
+    assign allocator_vc_req = route_vc_req & request_allowed;
+
     // Adapt packed route destinations to the allocator's
     // unpacked input format.
     genvar i;
@@ -129,7 +155,7 @@ module noc_router #(
     endgenerate
 
     // ------------------------------------------------
-    // 5. Allocate each output to at most one requester
+    // 6. Allocate each output to at most one requester
     // ------------------------------------------------
 
     switch_allocator #(
@@ -140,7 +166,7 @@ module noc_router #(
         .clk(clk),
         .rst_n(rst_n),
 
-        .vc_req(route_vc_req),
+        .vc_req(allocator_vc_req),
         .vc_out(allocator_vc_out),
         .out_ready(out_ready),
 
@@ -149,7 +175,7 @@ module noc_router #(
     );
 
     // ------------------------------------------------
-    // 6. Pop the selected VC only when it is granted
+    // 7. Pop the selected VC only when it is granted
     // ------------------------------------------------
 
     generate
@@ -168,7 +194,7 @@ module noc_router #(
     endgenerate
 
     // ------------------------------------------------
-    // 7. Crossbar: route granted flits to output ports
+    // 8. Crossbar: route granted flits to output ports
     // ------------------------------------------------
 
     crossbar #(

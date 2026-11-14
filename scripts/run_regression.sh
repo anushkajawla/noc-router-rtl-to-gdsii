@@ -63,12 +63,14 @@ run_test fifo tb_fifo rtl/fifo.sv tb/tb_fifo.sv
 run_test input_buffer tb_input_buffer rtl/fifo.sv rtl/input_buffer.sv tb/tb_input_buffer.sv
 run_test input_buffer_edges tb_input_buffer_edges rtl/fifo.sv rtl/input_buffer.sv tb/tb_input_buffer_edges.sv
 run_test routing_unit tb_routing_unit rtl/routing_unit.sv tb/tb_routing_unit.sv
+run_test route_reservation tb_route_reservation rtl/route_reservation.sv tb/tb_route_reservation.sv
 run_test route_request_unit tb_route_request_unit rtl/routing_unit.sv rtl/route_request_unit.sv tb/tb_route_request_unit.sv
 run_test round_robin_arbiter tb_round_robin_arbiter rtl/round_robin_arbiter.sv tb/tb_round_robin_arbiter.sv
 run_test switch_allocator tb_switch_allocator rtl/switch_allocator.sv tb/tb_switch_allocator.sv
 run_test crossbar tb_crossbar rtl/crossbar.sv tb/tb_crossbar.sv
 run_test crossbar_param tb_crossbar_param rtl/crossbar.sv tb/tb_crossbar_param.sv
-run_test noc_router tb_noc_router rtl/fifo.sv rtl/input_buffer.sv rtl/routing_unit.sv rtl/route_request_unit.sv rtl/switch_allocator.sv rtl/crossbar.sv rtl/noc_router.sv tb/tb_noc_router.sv
+run_test noc_router tb_noc_router rtl/fifo.sv rtl/input_buffer.sv rtl/routing_unit.sv rtl/route_request_unit.sv rtl/route_reservation.sv rtl/switch_allocator.sv rtl/crossbar.sv rtl/noc_router.sv tb/tb_noc_router.sv
+run_test noc_router_multiflit tb_noc_router_multiflit rtl/fifo.sv rtl/input_buffer.sv rtl/routing_unit.sv rtl/route_request_unit.sv rtl/route_reservation.sv rtl/switch_allocator.sv rtl/crossbar.sv rtl/noc_router.sv tb/tb_noc_router_multiflit.sv
 
 echo
 echo "========================================"
