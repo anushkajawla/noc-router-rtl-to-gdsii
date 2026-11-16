@@ -41,6 +41,43 @@ module tb_noc_router_parallel_scoreboard;
         .out_data(out_data)
     );
 
+
+    router_assertions assertions_inst (
+        .clk(clk),
+        .rst_n(rst_n),
+        .vc_valid(dut.vc_valid),
+        .vc_data(dut.vc_data),
+        .vc_grant(dut.vc_grant),
+        .grant_out(dut.grant_out),
+        .route_locked(dut.route_locked),
+        .locked_out(dut.locked_out),
+        .out_ready(out_ready),
+        .out_valid(out_valid),
+        .out_data(out_data)
+    );
+
+    reservation_assertions reservation_assertions_inst (
+        .clk(clk),
+        .rst_n(rst_n),
+        .vc_grant(dut.vc_grant),
+        .grant_out(dut.grant_out),
+        .vc_data(dut.vc_data),
+        .route_locked(dut.route_locked),
+        .locked_out(dut.locked_out)
+    );
+
+    router_coverage coverage_inst (
+        .clk(clk),
+        .rst_n(rst_n),
+        .vc_valid(dut.vc_valid),
+        .vc_data(dut.vc_data),
+        .route_vc_req(dut.route_vc_req),
+        .route_vc_out(dut.route_vc_out),
+        .vc_grant(dut.vc_grant),
+        .grant_out(dut.grant_out),
+        .out_ready(out_ready)
+    );
+
     always #5 clk = ~clk;
 
     function automatic [31:0] make_single(
@@ -180,6 +217,7 @@ module tb_noc_router_parallel_scoreboard;
         else
             $display("RESULT: PARALLEL SCOREBOARD FAIL");
 
+        coverage_inst.print_coverage();
         $finish;
     end
 

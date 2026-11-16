@@ -33,7 +33,7 @@ run_test() {
         > "$compile_log" 2>&1; then
 
         if vvp "sim/${name}.vvp" > "$sim_log" 2>&1; then
-            if grep -Eiq 'FAIL|Errors:[[:space:]]*[1-9]|Errors=[[:space:]]*[1-9]' "$sim_log"; then
+            if grep -Eiq 'FAIL|ASSERT FAIL|Errors:[[:space:]]*[1-9][0-9]*|Errors=[[:space:]]*[1-9][0-9]*' "$sim_log"; then
                 status="FAIL"
             elif grep -Eiq 'PASS' "$sim_log"; then
                 status="PASS"
@@ -74,11 +74,11 @@ run_test noc_router_multiflit tb_noc_router_multiflit rtl/fifo.sv rtl/input_buff
 run_test noc_router_advanced tb_noc_router_advanced rtl/fifo.sv rtl/input_buffer.sv rtl/routing_unit.sv rtl/route_request_unit.sv rtl/route_reservation.sv rtl/switch_allocator.sv rtl/crossbar.sv rtl/noc_router.sv tb/tb_noc_router_advanced.sv
 
 run_test noc_router_scoreboard tb_noc_router_scoreboard rtl/fifo.sv rtl/input_buffer.sv rtl/routing_unit.sv rtl/route_request_unit.sv rtl/route_reservation.sv rtl/switch_allocator.sv rtl/crossbar.sv rtl/noc_router.sv tb/tb_noc_router_scoreboard.sv
-run_test noc_router_parallel_scoreboard tb_noc_router_parallel_scoreboard rtl/fifo.sv rtl/input_buffer.sv rtl/routing_unit.sv rtl/route_request_unit.sv rtl/route_reservation.sv rtl/switch_allocator.sv rtl/crossbar.sv rtl/noc_router.sv tb/tb_noc_router_parallel_scoreboard.sv
+run_test noc_router_parallel_scoreboard tb_noc_router_parallel_scoreboard rtl/fifo.sv rtl/input_buffer.sv rtl/routing_unit.sv rtl/route_request_unit.sv rtl/route_reservation.sv rtl/switch_allocator.sv rtl/crossbar.sv rtl/noc_router.sv tb/tb_noc_router_parallel_scoreboard.sv tb/router_assertions.sv tb/reservation_assertions.sv tb/router_coverage.sv
 run_test noc_router_random tb_noc_router_random rtl/fifo.sv rtl/input_buffer.sv rtl/routing_unit.sv rtl/route_request_unit.sv rtl/route_reservation.sv rtl/switch_allocator.sv rtl/crossbar.sv rtl/noc_router.sv tb/tb_noc_router_random.sv
 run_test noc_router_concurrent_random tb_noc_router_concurrent_random rtl/fifo.sv rtl/input_buffer.sv rtl/routing_unit.sv rtl/route_request_unit.sv rtl/route_reservation.sv rtl/switch_allocator.sv rtl/crossbar.sv rtl/noc_router.sv tb/tb_noc_router_concurrent_random.sv
 run_test noc_router_random_multiflit tb_noc_router_random_multiflit rtl/fifo.sv rtl/input_buffer.sv rtl/routing_unit.sv rtl/route_request_unit.sv rtl/route_reservation.sv rtl/switch_allocator.sv rtl/crossbar.sv rtl/noc_router.sv tb/tb_noc_router_random_multiflit.sv
-run_test noc_router_dual_vc_contention tb_noc_router_dual_vc_contention rtl/fifo.sv rtl/input_buffer.sv rtl/routing_unit.sv rtl/route_request_unit.sv rtl/route_reservation.sv rtl/switch_allocator.sv rtl/crossbar.sv rtl/noc_router.sv tb/tb_noc_router_dual_vc_contention.sv
+run_test noc_router_dual_vc_contention tb_noc_router_dual_vc_contention rtl/fifo.sv rtl/input_buffer.sv rtl/routing_unit.sv rtl/route_request_unit.sv rtl/route_reservation.sv rtl/switch_allocator.sv rtl/crossbar.sv rtl/noc_router.sv tb/tb_noc_router_dual_vc_contention.sv tb/router_assertions.sv tb/reservation_assertions.sv tb/router_coverage.sv
 echo
 echo "========================================"
 echo "REGRESSION SUMMARY"
