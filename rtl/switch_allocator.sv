@@ -15,7 +15,7 @@ module switch_allocator #(
     input  logic rst_n,
 
     input  logic [NUM_REQ-1:0] vc_req,
-    input  logic [2:0] vc_out [NUM_REQ-1:0],
+    input  logic [NUM_REQ-1:0][2:0] vc_out,
     input  logic [NUM_PORTS-1:0] out_ready,
 
     output logic [NUM_REQ-1:0] vc_grant,
@@ -50,6 +50,17 @@ module switch_allocator #(
     always_comb begin
         integer i, v, o, step, idx;
         integer vc_index, output_index, input_index;
+
+        // Defaults for combinational temporary variables
+        i = 0;
+        v = 0;
+        o = 0;
+        step = 0;
+        idx = 0;
+        vc_index = 0;
+        output_index = 0;
+        input_index = 0;
+
         vc_grant = '0;
         input_used = '0;
 

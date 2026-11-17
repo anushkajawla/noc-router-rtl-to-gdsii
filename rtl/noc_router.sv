@@ -45,7 +45,7 @@ module noc_router #(
 
     // The allocator uses an unpacked destination array.
     // The routing unit produces a packed destination array.
-    logic [2:0] allocator_vc_out [NUM_REQ-1:0];
+    logic [NUM_REQ-1:0][2:0] allocator_vc_out;
 
     // Route reservation state and allocator request protection.
     logic [NUM_REQ-1:0] route_locked;

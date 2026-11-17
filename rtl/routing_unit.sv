@@ -11,11 +11,11 @@ module routing_unit #(
     output logic [PORT_WIDTH-1:0] out_port
 );
 
-    localparam logic [2:0] NORTH = 3'd0;
-    localparam logic [2:0] SOUTH = 3'd1;
-    localparam logic [2:0] EAST  = 3'd2;
-    localparam logic [2:0] WEST  = 3'd3;
-    localparam logic [2:0] LOCAL = 3'd4;
+    localparam [2:0] NORTH = 3'd0;
+    localparam [2:0] SOUTH = 3'd1;
+    localparam [2:0] EAST  = 3'd2;
+    localparam [2:0] WEST  = 3'd3;
+    localparam [2:0] LOCAL = 3'd4;
 
     always_comb begin
         if (dest_x > current_x)

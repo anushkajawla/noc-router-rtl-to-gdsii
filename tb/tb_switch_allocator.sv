@@ -11,7 +11,7 @@ module tb_switch_allocator;
     logic rst_n;
 
     logic [NUM_REQ-1:0] vc_req;
-    logic [2:0] vc_out [NUM_REQ-1:0];
+    logic [NUM_REQ-1:0][2:0] vc_out;
     logic [NUM_PORTS-1:0] out_ready;
 
     logic [NUM_REQ-1:0] vc_grant;
