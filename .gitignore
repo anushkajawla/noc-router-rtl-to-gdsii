@@ -19,3 +19,7 @@ reports/logs/
 reports/results.tsv
 reports/index.html
 /sim_*
+
+# Generated physical design outputs
+physical_design/results/
+physical_design/reports/
