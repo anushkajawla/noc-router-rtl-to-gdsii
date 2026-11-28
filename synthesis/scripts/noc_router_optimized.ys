@@ -1,0 +1,27 @@
+read_liberty -lib /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+
+read_verilog -sv \
+    rtl/fifo.sv \
+    rtl/input_buffer.sv \
+    rtl/routing_unit.sv \
+    rtl/route_request_unit.sv \
+    rtl/route_reservation.sv \
+    rtl/switch_allocator.sv \
+    rtl/crossbar.sv \
+    rtl/noc_router.sv
+
+hierarchy -check -top noc_router
+
+synth -top noc_router -flatten -noabc
+
+dfflibmap -liberty /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+
+abc -liberty /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+
+clean -purge
+
+check -assert
+
+stat -liberty /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+
+write_verilog -noattr -noexpr synthesis/netlists/noc_router_optimized_nangate45.v

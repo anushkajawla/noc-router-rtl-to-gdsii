@@ -42,6 +42,13 @@ module switch_allocator #(
 
     logic [NUM_PORTS-1:0] input_used;
 
+    // Stage 2 optimized priority selection temporaries
+    logic [NUM_PORTS-1:0] eligible_req;
+    logic [NUM_PORTS-1:0] high_priority_req;
+    logic [NUM_PORTS-1:0] selected_req;
+    logic selected_valid;
+    integer selected_input;
+
 
     // =================================================
     // Combinational allocation
@@ -60,6 +67,12 @@ module switch_allocator #(
         vc_index = 0;
         output_index = 0;
         input_index = 0;
+
+        eligible_req = '0;
+        high_priority_req = '0;
+        selected_req = '0;
+        selected_valid = 1'b0;
+        selected_input = 0;
 
         vc_grant = '0;
         input_used = '0;
@@ -114,26 +127,44 @@ module switch_allocator #(
 
             if (out_ready[o]) begin
 
+                // Build an eligibility mask using fixed input indices.
+                eligible_req = '0;
+
                 for (i = 0; i < NUM_PORTS; i = i + 1) begin
+                    eligible_req[i] =
+                        candidate_valid[i] &&
+                        (candidate_out[i] == o) &&
+                        !input_used[i];
+                end
 
-                    input_index = output_input_ptr[o] + i;
+                // Round-robin selection, starting at output_input_ptr[o].
+                high_priority_req = '0;
 
-                    if (input_index >= NUM_PORTS)
-                        input_index = input_index - NUM_PORTS;
+                for (i = 0; i < NUM_PORTS; i = i + 1) begin
+                    if (i >= output_input_ptr[o])
+                        high_priority_req[i] = eligible_req[i];
+                end
 
-                    if (!winner_valid[o] &&
-                        candidate_valid[input_index] &&
-                        candidate_out[input_index] == o &&
-                        !input_used[input_index]) begin
+                if (|high_priority_req)
+                    selected_req = high_priority_req;
+                else
+                    selected_req = eligible_req;
 
-                        winner_valid[o] = 1'b1;
-                        winner_input[o] = input_index;
-                        winner_vc[o] =
-                            candidate_vc[input_index];
+                selected_input = 0;
+                selected_valid = 1'b0;
 
-                        input_used[input_index] = 1'b1;
-
+                for (i = 0; i < NUM_PORTS; i = i + 1) begin
+                    if (!selected_valid && selected_req[i]) begin
+                        selected_valid = 1'b1;
+                        selected_input = i;
                     end
+                end
+
+                if (selected_valid) begin
+                    winner_valid[o] = 1'b1;
+                    winner_input[o] = selected_input;
+                    winner_vc[o] = candidate_vc[selected_input];
+                    input_used[selected_input] = 1'b1;
                 end
             end
         end

@@ -1,0 +1,767 @@
+OpenROAD unknown
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+===== LOADING FINAL ROUTED DESIGN =====
+===== EXTRACTING ROUTED PARASITICS =====
+[WARNING RCX-0514] The ext_model_file option is deprecated. Use set_extraction_rules_file command instead.
+[INFO RCX-0435] Reading extraction model file /OpenROAD-flow-scripts/flow/platforms/nangate45/rcx_patterns.rules ...
+[INFO RCX-0434] Defined process_corner MinMax0 with ext_model_index 0 (using extRulesFile defaults)
+[INFO RCX-0436] RC segment generation noc_router (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 49049 rc segments
+[INFO RCX-0439] Coupling Cap extraction noc_router ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 47% of 85690 wires extracted
+[INFO RCX-0442] 100% of 85690 wires extracted
+[INFO RCX-0045] Extract 11342 nets, 58823 rsegs, 58823 caps, 137951 ccs
+[INFO RCX-0443] 11342 nets finished
+===== PARASITIC EXTRACTION COMPLETE =====
+===== FINAL SETUP TIMING =====
+Startpoint: GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_957_
+            (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: out_data[15] (output port clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clk (rise edge)
+                              0.2037    0.2037   clock network delay (propagated)
+                    0.0219    0.0000    0.2037 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_957_/CK (DFF_X1)
+    19   39.0884    0.0882    0.1785    0.3822 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_957_/Q (DFF_X1)
+                    0.0883    0.0030    0.3852 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/place768/A (BUF_X2)
+    29   64.4546    0.0715    0.0990    0.4842 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/place768/Z (BUF_X2)
+                    0.0727    0.0101    0.4943 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/place767/A (BUF_X1)
+    18   34.1436    0.0778    0.1102    0.6045 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/place767/Z (BUF_X1)
+                    0.0778    0.0017    0.6062 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_664_/B2 (AOI21_X1)
+     1    3.5832    0.0186    0.0298    0.6360 v GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_664_/ZN (AOI21_X1)
+                    0.0186    0.0003    0.6363 v GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_665_/A2 (NOR2_X1)
+     1    2.7215    0.0219    0.0372    0.6735 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_665_/ZN (NOR2_X1)
+                    0.0219    0.0001    0.6736 ^ place655/A (BUF_X1)
+     4   13.4774    0.0319    0.0535    0.7271 ^ place655/Z (BUF_X1)
+                    0.0321    0.0026    0.7297 ^ route_request_inst/GEN_ROUTE[9].route_calc/_13_/A (INV_X1)
+     3    6.1380    0.0126    0.0196    0.7493 v route_request_inst/GEN_ROUTE[9].route_calc/_13_/ZN (INV_X1)
+                    0.0126    0.0005    0.7498 v route_request_inst/GEN_ROUTE[9].route_calc/_18_/B1 (AOI22_X1)
+     2    4.3471    0.0368    0.0560    0.8058 ^ route_request_inst/GEN_ROUTE[9].route_calc/_18_/ZN (AOI22_X1)
+                    0.0368    0.0001    0.8058 ^ route_request_inst/GEN_ROUTE[9].route_calc/_21_/A (OAI211_X1)
+     3    5.4567    0.0249    0.0469    0.8527 v route_request_inst/GEN_ROUTE[9].route_calc/_21_/ZN (OAI211_X1)
+                    0.0249    0.0002    0.8529 v route_request_inst/GEN_ROUTE[9].route_calc/_24_/B1 (OAI22_X1)
+     1    2.1537    0.0322    0.0471    0.9000 ^ route_request_inst/GEN_ROUTE[9].route_calc/_24_/ZN (OAI22_X1)
+                    0.0322    0.0001    0.9001 ^ route_request_inst/_184_/A1 (NAND2_X1)
+     1    2.4554    0.0125    0.0196    0.9197 v route_request_inst/_184_/ZN (NAND2_X1)
+                    0.0125    0.0001    0.9199 v route_request_inst/_186_/B1 (AOI21_X1)
+    13   31.0625    0.1524    0.1748    1.0947 ^ route_request_inst/_186_/ZN (AOI21_X1)
+                    0.1525    0.0026    1.0972 ^ route_reservation_inst/_0798_/B (XNOR2_X1)
+     1    1.9187    0.0340    0.0288    1.1260 v route_reservation_inst/_0798_/ZN (XNOR2_X1)
+                    0.0340    0.0001    1.1261 v route_reservation_inst/_0801_/B (OAI211_X1)
+     1    2.2918    0.0260    0.0372    1.1633 ^ route_reservation_inst/_0801_/ZN (OAI211_X1)
+                    0.0260    0.0001    1.1634 ^ route_reservation_inst/_0802_/A3 (NOR3_X1)
+     1    1.6662    0.0103    0.0145    1.1778 v route_reservation_inst/_0802_/ZN (NOR3_X1)
+                    0.0103    0.0001    1.1779 v route_reservation_inst/_0807_/A4 (OR4_X1)
+     1    2.0203    0.0177    0.1174    1.2953 v route_reservation_inst/_0807_/ZN (OR4_X1)
+                    0.0177    0.0001    1.2953 v route_reservation_inst/_0809_/A3 (NOR4_X1)
+     1    1.4747    0.0400    0.0749    1.3702 ^ route_reservation_inst/_0809_/ZN (NOR4_X1)
+                    0.0400    0.0001    1.3702 ^ _14_/A2 (AND2_X1)
+     2    7.1244    0.0195    0.0532    1.4235 ^ _14_/ZN (AND2_X1)
+                    0.0195    0.0008    1.4243 ^ switch_allocator_inst/_0936_/A (INV_X1)
+     2    2.6614    0.0071    0.0113    1.4356 v switch_allocator_inst/_0936_/ZN (INV_X1)
+                    0.0071    0.0001    1.4356 v switch_allocator_inst/_0971_/A (MUX2_X1)
+     2    3.5449    0.0120    0.0617    1.4974 v switch_allocator_inst/_0971_/Z (MUX2_X1)
+                    0.0120    0.0001    1.4975 v switch_allocator_inst/_0989_/A (AOI221_X1)
+     4    6.7677    0.0764    0.1119    1.6095 ^ switch_allocator_inst/_0989_/ZN (AOI221_X1)
+                    0.0764    0.0002    1.6096 ^ switch_allocator_inst/_0993_/B2 (AOI22_X1)
+     5   12.6593    0.0354    0.0632    1.6728 v switch_allocator_inst/_0993_/ZN (AOI22_X1)
+                    0.0354    0.0005    1.6734 v switch_allocator_inst/_1325_/B (XNOR2_X1)
+     2    2.6163    0.0283    0.0535    1.7268 v switch_allocator_inst/_1325_/ZN (XNOR2_X1)
+                    0.0283    0.0000    1.7269 v switch_allocator_inst/_1326_/A4 (AND4_X1)
+     2    5.1437    0.0105    0.0554    1.7822 v switch_allocator_inst/_1326_/ZN (AND4_X1)
+                    0.0105    0.0003    1.7825 v switch_allocator_inst/_1361_/B2 (AOI221_X1)
+     4    7.5969    0.0821    0.1246    1.9071 ^ switch_allocator_inst/_1361_/ZN (AOI221_X1)
+                    0.0821    0.0002    1.9073 ^ switch_allocator_inst/_1367_/A (OAI211_X1)
+     2    3.4904    0.0259    0.0504    1.9577 v switch_allocator_inst/_1367_/ZN (OAI211_X1)
+                    0.0259    0.0001    1.9578 v switch_allocator_inst/_1371_/B1 (OAI221_X1)
+     6   11.4035    0.0799    0.1022    2.0600 ^ switch_allocator_inst/_1371_/ZN (OAI221_X1)
+                    0.0799    0.0004    2.0604 ^ switch_allocator_inst/_1384_/A2 (NOR3_X1)
+     1    1.4028    0.0180    0.0136    2.0740 v switch_allocator_inst/_1384_/ZN (NOR3_X1)
+                    0.0180    0.0000    2.0740 v switch_allocator_inst/_1386_/A2 (OR3_X1)
+     1    2.5532    0.0141    0.0820    2.1560 v switch_allocator_inst/_1386_/ZN (OR3_X1)
+                    0.0141    0.0001    2.1561 v switch_allocator_inst/_1387_/B (AOI211_X1)
+     5   11.7661    0.1055    0.1443    2.3004 ^ switch_allocator_inst/_1387_/ZN (AOI211_X1)
+                    0.1055    0.0012    2.3016 ^ switch_allocator_inst/_1537_/A2 (OAI222_X1)
+     6   10.5100    0.0523    0.0912    2.3928 v switch_allocator_inst/_1537_/ZN (OAI222_X1)
+                    0.0523    0.0003    2.3931 v switch_allocator_inst/_1538_/A2 (NOR2_X1)
+    11   23.2904    0.1113    0.1532    2.5463 ^ switch_allocator_inst/_1538_/ZN (NOR2_X1)
+                    0.1113    0.0023    2.5487 ^ switch_allocator_inst/_1704_/A1 (OAI22_X1)
+     7   18.5927    0.0529    0.0859    2.6345 v switch_allocator_inst/_1704_/ZN (OAI22_X1)
+                    0.0529    0.0004    2.6350 v switch_allocator_inst/_1711_/A1 (OR4_X2)
+    41   84.0234    0.0541    0.1593    2.7943 v switch_allocator_inst/_1711_/ZN (OR4_X2)
+                    0.0602    0.0206    2.8149 v crossbar_inst/_1924_/A (INV_X1)
+     3   14.9996    0.0400    0.0713    2.8862 ^ crossbar_inst/_1924_/ZN (INV_X1)
+                    0.0400    0.0006    2.8868 ^ crossbar_inst/_2112_/A1 (NOR2_X1)
+     4    6.5695    0.0334    0.0235    2.9103 v crossbar_inst/_2112_/ZN (NOR2_X1)
+                    0.0334    0.0002    2.9105 v crossbar_inst/_2113_/A2 (NAND2_X1)
+    16   31.0818    0.0732    0.0981    3.0086 ^ crossbar_inst/_2113_/ZN (NAND2_X1)
+                    0.0733    0.0035    3.0121 ^ crossbar_inst/place540/A (BUF_X2)
+    33   70.7089    0.0777    0.1040    3.1161 ^ crossbar_inst/place540/Z (BUF_X2)
+                    0.0780    0.0046    3.1207 ^ crossbar_inst/place539/A (BUF_X1)
+    15   35.8084    0.0801    0.1119    3.2326 ^ crossbar_inst/place539/Z (BUF_X1)
+                    0.0801    0.0026    3.2352 ^ crossbar_inst/_2298_/B1 (OAI21_X1)
+     1    2.1585    0.0330    0.0232    3.2584 v crossbar_inst/_2298_/ZN (OAI21_X1)
+                    0.0330    0.0001    3.2585 v crossbar_inst/_2299_/A (AOI21_X1)
+     1    2.3123    0.0258    0.0523    3.3107 ^ crossbar_inst/_2299_/ZN (AOI21_X1)
+                    0.0258    0.0001    3.3108 ^ crossbar_inst/_2303_/B2 (OAI221_X1)
+     1    2.1171    0.0320    0.0366    3.3475 v crossbar_inst/_2303_/ZN (OAI221_X1)
+                    0.0320    0.0001    3.3475 v crossbar_inst/_2305_/B1 (AOI22_X1)
+     1    8.2519    0.0543    0.0837    3.4312 ^ crossbar_inst/_2305_/ZN (AOI22_X1)
+                    0.0543    0.0006    3.4318 ^ out_data[15] (out)
+                                        3.4318   data arrival time
+
+                              5.0000    5.0000   clock core_clk (rise edge)
+                              0.0000    5.0000   clock network delay (propagated)
+                             -0.1000    4.9000   clock uncertainty
+                              0.0000    4.9000   clock reconvergence pessimism
+                             -0.5000    4.4000   output external delay
+                                        4.4000   data required time
+-------------------------------------------------------------------------------------
+                                        4.4000   data required time
+                                       -3.4318   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.9682   slack (MET)
+
+
+Startpoint: GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_957_
+            (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: out_data[19] (output port clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clk (rise edge)
+                              0.2037    0.2037   clock network delay (propagated)
+                    0.0219    0.0000    0.2037 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_957_/CK (DFF_X1)
+    19   39.0884    0.0882    0.1785    0.3822 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_957_/Q (DFF_X1)
+                    0.0883    0.0030    0.3852 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/place768/A (BUF_X2)
+    29   64.4546    0.0715    0.0990    0.4842 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/place768/Z (BUF_X2)
+                    0.0727    0.0101    0.4943 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/place767/A (BUF_X1)
+    18   34.1436    0.0778    0.1102    0.6045 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/place767/Z (BUF_X1)
+                    0.0778    0.0017    0.6062 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_664_/B2 (AOI21_X1)
+     1    3.5832    0.0186    0.0298    0.6360 v GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_664_/ZN (AOI21_X1)
+                    0.0186    0.0003    0.6363 v GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_665_/A2 (NOR2_X1)
+     1    2.7215    0.0219    0.0372    0.6735 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_665_/ZN (NOR2_X1)
+                    0.0219    0.0001    0.6736 ^ place655/A (BUF_X1)
+     4   13.4774    0.0319    0.0535    0.7271 ^ place655/Z (BUF_X1)
+                    0.0321    0.0026    0.7297 ^ route_request_inst/GEN_ROUTE[9].route_calc/_13_/A (INV_X1)
+     3    6.1380    0.0126    0.0196    0.7493 v route_request_inst/GEN_ROUTE[9].route_calc/_13_/ZN (INV_X1)
+                    0.0126    0.0005    0.7498 v route_request_inst/GEN_ROUTE[9].route_calc/_18_/B1 (AOI22_X1)
+     2    4.3471    0.0368    0.0560    0.8058 ^ route_request_inst/GEN_ROUTE[9].route_calc/_18_/ZN (AOI22_X1)
+                    0.0368    0.0001    0.8058 ^ route_request_inst/GEN_ROUTE[9].route_calc/_21_/A (OAI211_X1)
+     3    5.4567    0.0249    0.0469    0.8527 v route_request_inst/GEN_ROUTE[9].route_calc/_21_/ZN (OAI211_X1)
+                    0.0249    0.0002    0.8529 v route_request_inst/GEN_ROUTE[9].route_calc/_24_/B1 (OAI22_X1)
+     1    2.1537    0.0322    0.0471    0.9000 ^ route_request_inst/GEN_ROUTE[9].route_calc/_24_/ZN (OAI22_X1)
+                    0.0322    0.0001    0.9001 ^ route_request_inst/_184_/A1 (NAND2_X1)
+     1    2.4554    0.0125    0.0196    0.9197 v route_request_inst/_184_/ZN (NAND2_X1)
+                    0.0125    0.0001    0.9199 v route_request_inst/_186_/B1 (AOI21_X1)
+    13   31.0625    0.1524    0.1748    1.0947 ^ route_request_inst/_186_/ZN (AOI21_X1)
+                    0.1525    0.0026    1.0972 ^ route_reservation_inst/_0798_/B (XNOR2_X1)
+     1    1.9187    0.0340    0.0288    1.1260 v route_reservation_inst/_0798_/ZN (XNOR2_X1)
+                    0.0340    0.0001    1.1261 v route_reservation_inst/_0801_/B (OAI211_X1)
+     1    2.2918    0.0260    0.0372    1.1633 ^ route_reservation_inst/_0801_/ZN (OAI211_X1)
+                    0.0260    0.0001    1.1634 ^ route_reservation_inst/_0802_/A3 (NOR3_X1)
+     1    1.6662    0.0103    0.0145    1.1778 v route_reservation_inst/_0802_/ZN (NOR3_X1)
+                    0.0103    0.0001    1.1779 v route_reservation_inst/_0807_/A4 (OR4_X1)
+     1    2.0203    0.0177    0.1174    1.2953 v route_reservation_inst/_0807_/ZN (OR4_X1)
+                    0.0177    0.0001    1.2953 v route_reservation_inst/_0809_/A3 (NOR4_X1)
+     1    1.4747    0.0400    0.0749    1.3702 ^ route_reservation_inst/_0809_/ZN (NOR4_X1)
+                    0.0400    0.0001    1.3702 ^ _14_/A2 (AND2_X1)
+     2    7.1244    0.0195    0.0532    1.4235 ^ _14_/ZN (AND2_X1)
+                    0.0195    0.0008    1.4243 ^ switch_allocator_inst/_0936_/A (INV_X1)
+     2    2.6614    0.0071    0.0113    1.4356 v switch_allocator_inst/_0936_/ZN (INV_X1)
+                    0.0071    0.0001    1.4356 v switch_allocator_inst/_0971_/A (MUX2_X1)
+     2    3.5449    0.0120    0.0617    1.4974 v switch_allocator_inst/_0971_/Z (MUX2_X1)
+                    0.0120    0.0001    1.4975 v switch_allocator_inst/_0989_/A (AOI221_X1)
+     4    6.7677    0.0764    0.1119    1.6095 ^ switch_allocator_inst/_0989_/ZN (AOI221_X1)
+                    0.0764    0.0002    1.6096 ^ switch_allocator_inst/_0993_/B2 (AOI22_X1)
+     5   12.6593    0.0354    0.0632    1.6728 v switch_allocator_inst/_0993_/ZN (AOI22_X1)
+                    0.0354    0.0005    1.6734 v switch_allocator_inst/_1325_/B (XNOR2_X1)
+     2    2.6163    0.0283    0.0535    1.7268 v switch_allocator_inst/_1325_/ZN (XNOR2_X1)
+                    0.0283    0.0000    1.7269 v switch_allocator_inst/_1326_/A4 (AND4_X1)
+     2    5.1437    0.0105    0.0554    1.7822 v switch_allocator_inst/_1326_/ZN (AND4_X1)
+                    0.0105    0.0003    1.7825 v switch_allocator_inst/_1361_/B2 (AOI221_X1)
+     4    7.5969    0.0821    0.1246    1.9071 ^ switch_allocator_inst/_1361_/ZN (AOI221_X1)
+                    0.0821    0.0002    1.9073 ^ switch_allocator_inst/_1367_/A (OAI211_X1)
+     2    3.4904    0.0259    0.0504    1.9577 v switch_allocator_inst/_1367_/ZN (OAI211_X1)
+                    0.0259    0.0001    1.9578 v switch_allocator_inst/_1371_/B1 (OAI221_X1)
+     6   11.4035    0.0799    0.1022    2.0600 ^ switch_allocator_inst/_1371_/ZN (OAI221_X1)
+                    0.0799    0.0004    2.0604 ^ switch_allocator_inst/_1384_/A2 (NOR3_X1)
+     1    1.4028    0.0180    0.0136    2.0740 v switch_allocator_inst/_1384_/ZN (NOR3_X1)
+                    0.0180    0.0000    2.0740 v switch_allocator_inst/_1386_/A2 (OR3_X1)
+     1    2.5532    0.0141    0.0820    2.1560 v switch_allocator_inst/_1386_/ZN (OR3_X1)
+                    0.0141    0.0001    2.1561 v switch_allocator_inst/_1387_/B (AOI211_X1)
+     5   11.7661    0.1055    0.1443    2.3004 ^ switch_allocator_inst/_1387_/ZN (AOI211_X1)
+                    0.1055    0.0012    2.3016 ^ switch_allocator_inst/_1537_/A2 (OAI222_X1)
+     6   10.5100    0.0523    0.0912    2.3928 v switch_allocator_inst/_1537_/ZN (OAI222_X1)
+                    0.0523    0.0003    2.3931 v switch_allocator_inst/_1538_/A2 (NOR2_X1)
+    11   23.2904    0.1113    0.1532    2.5463 ^ switch_allocator_inst/_1538_/ZN (NOR2_X1)
+                    0.1113    0.0023    2.5487 ^ switch_allocator_inst/_1704_/A1 (OAI22_X1)
+     7   18.5927    0.0529    0.0859    2.6345 v switch_allocator_inst/_1704_/ZN (OAI22_X1)
+                    0.0529    0.0004    2.6350 v switch_allocator_inst/_1711_/A1 (OR4_X2)
+    41   84.0234    0.0541    0.1593    2.7943 v switch_allocator_inst/_1711_/ZN (OR4_X2)
+                    0.0602    0.0206    2.8149 v crossbar_inst/_1924_/A (INV_X1)
+     3   14.9996    0.0400    0.0713    2.8862 ^ crossbar_inst/_1924_/ZN (INV_X1)
+                    0.0400    0.0006    2.8868 ^ crossbar_inst/_2112_/A1 (NOR2_X1)
+     4    6.5695    0.0334    0.0235    2.9103 v crossbar_inst/_2112_/ZN (NOR2_X1)
+                    0.0334    0.0002    2.9105 v crossbar_inst/_2113_/A2 (NAND2_X1)
+    16   31.0818    0.0732    0.0981    3.0086 ^ crossbar_inst/_2113_/ZN (NAND2_X1)
+                    0.0733    0.0035    3.0121 ^ crossbar_inst/place540/A (BUF_X2)
+    33   70.7089    0.0777    0.1040    3.1161 ^ crossbar_inst/place540/Z (BUF_X2)
+                    0.0780    0.0046    3.1207 ^ crossbar_inst/place539/A (BUF_X1)
+    15   35.8084    0.0801    0.1119    3.2326 ^ crossbar_inst/place539/Z (BUF_X1)
+                    0.0801    0.0018    3.2344 ^ crossbar_inst/_2254_/B1 (OAI21_X1)
+     1    1.8443    0.0335    0.0217    3.2562 v crossbar_inst/_2254_/ZN (OAI21_X1)
+                    0.0335    0.0001    3.2562 v crossbar_inst/_2255_/A (AOI21_X1)
+     1    2.2694    0.0256    0.0523    3.3085 ^ crossbar_inst/_2255_/ZN (AOI21_X1)
+                    0.0256    0.0001    3.3086 ^ crossbar_inst/_2259_/B2 (OAI221_X1)
+     1    2.0501    0.0318    0.0364    3.3450 v crossbar_inst/_2259_/ZN (OAI221_X1)
+                    0.0318    0.0001    3.3450 v crossbar_inst/_2261_/B1 (AOI22_X1)
+     1    8.5106    0.0554    0.0849    3.4299 ^ crossbar_inst/_2261_/ZN (AOI22_X1)
+                    0.0554    0.0008    3.4307 ^ out_data[19] (out)
+                                        3.4307   data arrival time
+
+                              5.0000    5.0000   clock core_clk (rise edge)
+                              0.0000    5.0000   clock network delay (propagated)
+                             -0.1000    4.9000   clock uncertainty
+                              0.0000    4.9000   clock reconvergence pessimism
+                             -0.5000    4.4000   output external delay
+                                        4.4000   data required time
+-------------------------------------------------------------------------------------
+                                        4.4000   data required time
+                                       -3.4307   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.9693   slack (MET)
+
+
+Startpoint: GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_957_
+            (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: out_data[13] (output port clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clk (rise edge)
+                              0.2037    0.2037   clock network delay (propagated)
+                    0.0219    0.0000    0.2037 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_957_/CK (DFF_X1)
+    19   39.0884    0.0882    0.1785    0.3822 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_957_/Q (DFF_X1)
+                    0.0883    0.0030    0.3852 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/place768/A (BUF_X2)
+    29   64.4546    0.0715    0.0990    0.4842 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/place768/Z (BUF_X2)
+                    0.0727    0.0101    0.4943 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/place767/A (BUF_X1)
+    18   34.1436    0.0778    0.1102    0.6045 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/place767/Z (BUF_X1)
+                    0.0778    0.0017    0.6062 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_664_/B2 (AOI21_X1)
+     1    3.5832    0.0186    0.0298    0.6360 v GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_664_/ZN (AOI21_X1)
+                    0.0186    0.0003    0.6363 v GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_665_/A2 (NOR2_X1)
+     1    2.7215    0.0219    0.0372    0.6735 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_665_/ZN (NOR2_X1)
+                    0.0219    0.0001    0.6736 ^ place655/A (BUF_X1)
+     4   13.4774    0.0319    0.0535    0.7271 ^ place655/Z (BUF_X1)
+                    0.0321    0.0026    0.7297 ^ route_request_inst/GEN_ROUTE[9].route_calc/_13_/A (INV_X1)
+     3    6.1380    0.0126    0.0196    0.7493 v route_request_inst/GEN_ROUTE[9].route_calc/_13_/ZN (INV_X1)
+                    0.0126    0.0005    0.7498 v route_request_inst/GEN_ROUTE[9].route_calc/_18_/B1 (AOI22_X1)
+     2    4.3471    0.0368    0.0560    0.8058 ^ route_request_inst/GEN_ROUTE[9].route_calc/_18_/ZN (AOI22_X1)
+                    0.0368    0.0001    0.8058 ^ route_request_inst/GEN_ROUTE[9].route_calc/_21_/A (OAI211_X1)
+     3    5.4567    0.0249    0.0469    0.8527 v route_request_inst/GEN_ROUTE[9].route_calc/_21_/ZN (OAI211_X1)
+                    0.0249    0.0002    0.8529 v route_request_inst/GEN_ROUTE[9].route_calc/_24_/B1 (OAI22_X1)
+     1    2.1537    0.0322    0.0471    0.9000 ^ route_request_inst/GEN_ROUTE[9].route_calc/_24_/ZN (OAI22_X1)
+                    0.0322    0.0001    0.9001 ^ route_request_inst/_184_/A1 (NAND2_X1)
+     1    2.4554    0.0125    0.0196    0.9197 v route_request_inst/_184_/ZN (NAND2_X1)
+                    0.0125    0.0001    0.9199 v route_request_inst/_186_/B1 (AOI21_X1)
+    13   31.0625    0.1524    0.1748    1.0947 ^ route_request_inst/_186_/ZN (AOI21_X1)
+                    0.1525    0.0026    1.0972 ^ route_reservation_inst/_0798_/B (XNOR2_X1)
+     1    1.9187    0.0340    0.0288    1.1260 v route_reservation_inst/_0798_/ZN (XNOR2_X1)
+                    0.0340    0.0001    1.1261 v route_reservation_inst/_0801_/B (OAI211_X1)
+     1    2.2918    0.0260    0.0372    1.1633 ^ route_reservation_inst/_0801_/ZN (OAI211_X1)
+                    0.0260    0.0001    1.1634 ^ route_reservation_inst/_0802_/A3 (NOR3_X1)
+     1    1.6662    0.0103    0.0145    1.1778 v route_reservation_inst/_0802_/ZN (NOR3_X1)
+                    0.0103    0.0001    1.1779 v route_reservation_inst/_0807_/A4 (OR4_X1)
+     1    2.0203    0.0177    0.1174    1.2953 v route_reservation_inst/_0807_/ZN (OR4_X1)
+                    0.0177    0.0001    1.2953 v route_reservation_inst/_0809_/A3 (NOR4_X1)
+     1    1.4747    0.0400    0.0749    1.3702 ^ route_reservation_inst/_0809_/ZN (NOR4_X1)
+                    0.0400    0.0001    1.3702 ^ _14_/A2 (AND2_X1)
+     2    7.1244    0.0195    0.0532    1.4235 ^ _14_/ZN (AND2_X1)
+                    0.0195    0.0008    1.4243 ^ switch_allocator_inst/_0936_/A (INV_X1)
+     2    2.6614    0.0071    0.0113    1.4356 v switch_allocator_inst/_0936_/ZN (INV_X1)
+                    0.0071    0.0001    1.4356 v switch_allocator_inst/_0971_/A (MUX2_X1)
+     2    3.5449    0.0120    0.0617    1.4974 v switch_allocator_inst/_0971_/Z (MUX2_X1)
+                    0.0120    0.0001    1.4975 v switch_allocator_inst/_0989_/A (AOI221_X1)
+     4    6.7677    0.0764    0.1119    1.6095 ^ switch_allocator_inst/_0989_/ZN (AOI221_X1)
+                    0.0764    0.0002    1.6096 ^ switch_allocator_inst/_0993_/B2 (AOI22_X1)
+     5   12.6593    0.0354    0.0632    1.6728 v switch_allocator_inst/_0993_/ZN (AOI22_X1)
+                    0.0354    0.0005    1.6734 v switch_allocator_inst/_1325_/B (XNOR2_X1)
+     2    2.6163    0.0283    0.0535    1.7268 v switch_allocator_inst/_1325_/ZN (XNOR2_X1)
+                    0.0283    0.0000    1.7269 v switch_allocator_inst/_1326_/A4 (AND4_X1)
+     2    5.1437    0.0105    0.0554    1.7822 v switch_allocator_inst/_1326_/ZN (AND4_X1)
+                    0.0105    0.0003    1.7825 v switch_allocator_inst/_1361_/B2 (AOI221_X1)
+     4    7.5969    0.0821    0.1246    1.9071 ^ switch_allocator_inst/_1361_/ZN (AOI221_X1)
+                    0.0821    0.0002    1.9073 ^ switch_allocator_inst/_1367_/A (OAI211_X1)
+     2    3.4904    0.0259    0.0504    1.9577 v switch_allocator_inst/_1367_/ZN (OAI211_X1)
+                    0.0259    0.0001    1.9578 v switch_allocator_inst/_1371_/B1 (OAI221_X1)
+     6   11.4035    0.0799    0.1022    2.0600 ^ switch_allocator_inst/_1371_/ZN (OAI221_X1)
+                    0.0799    0.0004    2.0604 ^ switch_allocator_inst/_1384_/A2 (NOR3_X1)
+     1    1.4028    0.0180    0.0136    2.0740 v switch_allocator_inst/_1384_/ZN (NOR3_X1)
+                    0.0180    0.0000    2.0740 v switch_allocator_inst/_1386_/A2 (OR3_X1)
+     1    2.5532    0.0141    0.0820    2.1560 v switch_allocator_inst/_1386_/ZN (OR3_X1)
+                    0.0141    0.0001    2.1561 v switch_allocator_inst/_1387_/B (AOI211_X1)
+     5   11.7661    0.1055    0.1443    2.3004 ^ switch_allocator_inst/_1387_/ZN (AOI211_X1)
+                    0.1055    0.0012    2.3016 ^ switch_allocator_inst/_1537_/A2 (OAI222_X1)
+     6   10.5100    0.0523    0.0912    2.3928 v switch_allocator_inst/_1537_/ZN (OAI222_X1)
+                    0.0523    0.0003    2.3931 v switch_allocator_inst/_1538_/A2 (NOR2_X1)
+    11   23.2904    0.1113    0.1532    2.5463 ^ switch_allocator_inst/_1538_/ZN (NOR2_X1)
+                    0.1113    0.0023    2.5487 ^ switch_allocator_inst/_1704_/A1 (OAI22_X1)
+     7   18.5927    0.0529    0.0859    2.6345 v switch_allocator_inst/_1704_/ZN (OAI22_X1)
+                    0.0529    0.0004    2.6350 v switch_allocator_inst/_1711_/A1 (OR4_X2)
+    41   84.0234    0.0541    0.1593    2.7943 v switch_allocator_inst/_1711_/ZN (OR4_X2)
+                    0.0602    0.0206    2.8149 v crossbar_inst/_1924_/A (INV_X1)
+     3   14.9996    0.0400    0.0713    2.8862 ^ crossbar_inst/_1924_/ZN (INV_X1)
+                    0.0400    0.0006    2.8868 ^ crossbar_inst/_2112_/A1 (NOR2_X1)
+     4    6.5695    0.0334    0.0235    2.9103 v crossbar_inst/_2112_/ZN (NOR2_X1)
+                    0.0334    0.0002    2.9105 v crossbar_inst/_2113_/A2 (NAND2_X1)
+    16   31.0818    0.0732    0.0981    3.0086 ^ crossbar_inst/_2113_/ZN (NAND2_X1)
+                    0.0733    0.0035    3.0121 ^ crossbar_inst/place540/A (BUF_X2)
+    33   70.7089    0.0777    0.1040    3.1161 ^ crossbar_inst/place540/Z (BUF_X2)
+                    0.0780    0.0046    3.1207 ^ crossbar_inst/place539/A (BUF_X1)
+    15   35.8084    0.0801    0.1119    3.2326 ^ crossbar_inst/place539/Z (BUF_X1)
+                    0.0802    0.0040    3.2366 ^ crossbar_inst/_2320_/B1 (OAI21_X1)
+     1    2.1364    0.0338    0.0231    3.2597 v crossbar_inst/_2320_/ZN (OAI21_X1)
+                    0.0338    0.0001    3.2598 v crossbar_inst/_2321_/A (AOI21_X1)
+     1    2.0272    0.0248    0.0511    3.3109 ^ crossbar_inst/_2321_/ZN (AOI21_X1)
+                    0.0248    0.0001    3.3109 ^ crossbar_inst/_2325_/B2 (OAI221_X1)
+     1    1.8008    0.0312    0.0354    3.3464 v crossbar_inst/_2325_/ZN (OAI221_X1)
+                    0.0312    0.0000    3.3464 v crossbar_inst/_2327_/B1 (AOI22_X1)
+     1    8.0506    0.0533    0.0823    3.4287 ^ crossbar_inst/_2327_/ZN (AOI22_X1)
+                    0.0533    0.0007    3.4294 ^ out_data[13] (out)
+                                        3.4294   data arrival time
+
+                              5.0000    5.0000   clock core_clk (rise edge)
+                              0.0000    5.0000   clock network delay (propagated)
+                             -0.1000    4.9000   clock uncertainty
+                              0.0000    4.9000   clock reconvergence pessimism
+                             -0.5000    4.4000   output external delay
+                                        4.4000   data required time
+-------------------------------------------------------------------------------------
+                                        4.4000   data required time
+                                       -3.4294   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.9706   slack (MET)
+
+
+Startpoint: GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_957_
+            (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: out_data[100] (output port clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clk (rise edge)
+                              0.2037    0.2037   clock network delay (propagated)
+                    0.0219    0.0000    0.2037 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_957_/CK (DFF_X1)
+    19   39.0884    0.0882    0.1785    0.3822 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_957_/Q (DFF_X1)
+                    0.0883    0.0030    0.3852 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/place768/A (BUF_X2)
+    29   64.4546    0.0715    0.0990    0.4842 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/place768/Z (BUF_X2)
+                    0.0727    0.0101    0.4943 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/place767/A (BUF_X1)
+    18   34.1436    0.0778    0.1102    0.6045 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/place767/Z (BUF_X1)
+                    0.0778    0.0017    0.6062 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_664_/B2 (AOI21_X1)
+     1    3.5832    0.0186    0.0298    0.6360 v GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_664_/ZN (AOI21_X1)
+                    0.0186    0.0003    0.6363 v GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_665_/A2 (NOR2_X1)
+     1    2.7215    0.0219    0.0372    0.6735 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_665_/ZN (NOR2_X1)
+                    0.0219    0.0001    0.6736 ^ place655/A (BUF_X1)
+     4   13.4774    0.0319    0.0535    0.7271 ^ place655/Z (BUF_X1)
+                    0.0321    0.0026    0.7297 ^ route_request_inst/GEN_ROUTE[9].route_calc/_13_/A (INV_X1)
+     3    6.1380    0.0126    0.0196    0.7493 v route_request_inst/GEN_ROUTE[9].route_calc/_13_/ZN (INV_X1)
+                    0.0126    0.0005    0.7498 v route_request_inst/GEN_ROUTE[9].route_calc/_18_/B1 (AOI22_X1)
+     2    4.3471    0.0368    0.0560    0.8058 ^ route_request_inst/GEN_ROUTE[9].route_calc/_18_/ZN (AOI22_X1)
+                    0.0368    0.0001    0.8058 ^ route_request_inst/GEN_ROUTE[9].route_calc/_21_/A (OAI211_X1)
+     3    5.4567    0.0249    0.0469    0.8527 v route_request_inst/GEN_ROUTE[9].route_calc/_21_/ZN (OAI211_X1)
+                    0.0249    0.0002    0.8529 v route_request_inst/GEN_ROUTE[9].route_calc/_24_/B1 (OAI22_X1)
+     1    2.1537    0.0322    0.0471    0.9000 ^ route_request_inst/GEN_ROUTE[9].route_calc/_24_/ZN (OAI22_X1)
+                    0.0322    0.0001    0.9001 ^ route_request_inst/_184_/A1 (NAND2_X1)
+     1    2.4554    0.0125    0.0196    0.9197 v route_request_inst/_184_/ZN (NAND2_X1)
+                    0.0125    0.0001    0.9199 v route_request_inst/_186_/B1 (AOI21_X1)
+    13   31.0625    0.1524    0.1748    1.0947 ^ route_request_inst/_186_/ZN (AOI21_X1)
+                    0.1525    0.0026    1.0972 ^ route_reservation_inst/_0798_/B (XNOR2_X1)
+     1    1.9187    0.0340    0.0288    1.1260 v route_reservation_inst/_0798_/ZN (XNOR2_X1)
+                    0.0340    0.0001    1.1261 v route_reservation_inst/_0801_/B (OAI211_X1)
+     1    2.2918    0.0260    0.0372    1.1633 ^ route_reservation_inst/_0801_/ZN (OAI211_X1)
+                    0.0260    0.0001    1.1634 ^ route_reservation_inst/_0802_/A3 (NOR3_X1)
+     1    1.6662    0.0103    0.0145    1.1778 v route_reservation_inst/_0802_/ZN (NOR3_X1)
+                    0.0103    0.0001    1.1779 v route_reservation_inst/_0807_/A4 (OR4_X1)
+     1    2.0203    0.0177    0.1174    1.2953 v route_reservation_inst/_0807_/ZN (OR4_X1)
+                    0.0177    0.0001    1.2953 v route_reservation_inst/_0809_/A3 (NOR4_X1)
+     1    1.4747    0.0400    0.0749    1.3702 ^ route_reservation_inst/_0809_/ZN (NOR4_X1)
+                    0.0400    0.0001    1.3702 ^ _14_/A2 (AND2_X1)
+     2    7.1244    0.0195    0.0532    1.4235 ^ _14_/ZN (AND2_X1)
+                    0.0195    0.0008    1.4243 ^ switch_allocator_inst/_0936_/A (INV_X1)
+     2    2.6614    0.0071    0.0113    1.4356 v switch_allocator_inst/_0936_/ZN (INV_X1)
+                    0.0071    0.0001    1.4356 v switch_allocator_inst/_0971_/A (MUX2_X1)
+     2    3.5449    0.0120    0.0617    1.4974 v switch_allocator_inst/_0971_/Z (MUX2_X1)
+                    0.0120    0.0001    1.4975 v switch_allocator_inst/_0989_/A (AOI221_X1)
+     4    6.7677    0.0764    0.1119    1.6095 ^ switch_allocator_inst/_0989_/ZN (AOI221_X1)
+                    0.0764    0.0002    1.6096 ^ switch_allocator_inst/_0993_/B2 (AOI22_X1)
+     5   12.6593    0.0354    0.0632    1.6728 v switch_allocator_inst/_0993_/ZN (AOI22_X1)
+                    0.0354    0.0005    1.6734 v switch_allocator_inst/_1325_/B (XNOR2_X1)
+     2    2.6163    0.0283    0.0535    1.7268 v switch_allocator_inst/_1325_/ZN (XNOR2_X1)
+                    0.0283    0.0000    1.7269 v switch_allocator_inst/_1326_/A4 (AND4_X1)
+     2    5.1437    0.0105    0.0554    1.7822 v switch_allocator_inst/_1326_/ZN (AND4_X1)
+                    0.0105    0.0003    1.7825 v switch_allocator_inst/_1361_/B2 (AOI221_X1)
+     4    7.5969    0.0821    0.1246    1.9071 ^ switch_allocator_inst/_1361_/ZN (AOI221_X1)
+                    0.0821    0.0002    1.9073 ^ switch_allocator_inst/_1367_/A (OAI211_X1)
+     2    3.4904    0.0259    0.0504    1.9577 v switch_allocator_inst/_1367_/ZN (OAI211_X1)
+                    0.0259    0.0001    1.9578 v switch_allocator_inst/_1371_/B1 (OAI221_X1)
+     6   11.4035    0.0799    0.1022    2.0600 ^ switch_allocator_inst/_1371_/ZN (OAI221_X1)
+                    0.0799    0.0004    2.0604 ^ switch_allocator_inst/_1384_/A2 (NOR3_X1)
+     1    1.4028    0.0180    0.0136    2.0740 v switch_allocator_inst/_1384_/ZN (NOR3_X1)
+                    0.0180    0.0000    2.0740 v switch_allocator_inst/_1386_/A2 (OR3_X1)
+     1    2.5532    0.0141    0.0820    2.1560 v switch_allocator_inst/_1386_/ZN (OR3_X1)
+                    0.0141    0.0001    2.1561 v switch_allocator_inst/_1387_/B (AOI211_X1)
+     5   11.7661    0.1055    0.1443    2.3004 ^ switch_allocator_inst/_1387_/ZN (AOI211_X1)
+                    0.1055    0.0012    2.3016 ^ switch_allocator_inst/_1537_/A2 (OAI222_X1)
+     6   10.5100    0.0523    0.0912    2.3928 v switch_allocator_inst/_1537_/ZN (OAI222_X1)
+                    0.0523    0.0003    2.3931 v switch_allocator_inst/_1538_/A2 (NOR2_X1)
+    11   23.2904    0.1113    0.1532    2.5463 ^ switch_allocator_inst/_1538_/ZN (NOR2_X1)
+                    0.1113    0.0012    2.5476 ^ switch_allocator_inst/_1660_/A1 (OAI22_X1)
+     8   20.9882    0.0561    0.0914    2.6390 v switch_allocator_inst/_1660_/ZN (OAI22_X1)
+                    0.0561    0.0011    2.6402 v switch_allocator_inst/_1672_/A2 (OR3_X2)
+    21   56.8017    0.0373    0.1276    2.7678 v switch_allocator_inst/_1672_/ZN (OR3_X2)
+                    0.0405    0.0113    2.7791 v crossbar_inst/_1936_/A (INV_X1)
+     2    3.2384    0.0164    0.0295    2.8087 ^ crossbar_inst/_1936_/ZN (INV_X1)
+                    0.0164    0.0001    2.8087 ^ crossbar_inst/_2128_/A1 (NOR2_X1)
+     4    6.1238    0.0255    0.0174    2.8262 v crossbar_inst/_2128_/ZN (NOR2_X1)
+                    0.0255    0.0001    2.8263 v crossbar_inst/_3247_/A3 (NAND3_X1)
+    14   39.3680    0.0928    0.1154    2.9417 ^ crossbar_inst/_3247_/ZN (NAND3_X1)
+                    0.0928    0.0008    2.9424 ^ crossbar_inst/_3254_/A4 (NAND4_X2)
+    14   34.8002    0.0668    0.0993    3.0417 v crossbar_inst/_3254_/ZN (NAND4_X2)
+                    0.0674    0.0081    3.0498 v crossbar_inst/place501/A (BUF_X1)
+    19   43.9370    0.0452    0.0987    3.1485 v crossbar_inst/place501/Z (BUF_X1)
+                    0.0481    0.0131    3.1616 v crossbar_inst/_3565_/B1 (OAI221_X1)
+     1   16.8941    0.1043    0.1390    3.3006 ^ crossbar_inst/_3565_/ZN (OAI221_X1)
+                    0.1043    0.0024    3.3030 ^ crossbar_inst/_3566_/B2 (OAI21_X1)
+     1    1.6935    0.0261    0.0274    3.3304 v crossbar_inst/_3566_/ZN (OAI21_X1)
+                    0.0261    0.0001    3.3305 v crossbar_inst/_3567_/B (MUX2_X1)
+     1   17.9576    0.0255    0.0920    3.4225 v crossbar_inst/_3567_/Z (MUX2_X1)
+                    0.0262    0.0057    3.4282 v out_data[100] (out)
+                                        3.4282   data arrival time
+
+                              5.0000    5.0000   clock core_clk (rise edge)
+                              0.0000    5.0000   clock network delay (propagated)
+                             -0.1000    4.9000   clock uncertainty
+                              0.0000    4.9000   clock reconvergence pessimism
+                             -0.5000    4.4000   output external delay
+                                        4.4000   data required time
+-------------------------------------------------------------------------------------
+                                        4.4000   data required time
+                                       -3.4282   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.9718   slack (MET)
+
+
+Startpoint: GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_957_
+            (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: out_data[105] (output port clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clk (rise edge)
+                              0.2037    0.2037   clock network delay (propagated)
+                    0.0219    0.0000    0.2037 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_957_/CK (DFF_X1)
+    19   39.0884    0.0882    0.1785    0.3822 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_957_/Q (DFF_X1)
+                    0.0883    0.0030    0.3852 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/place768/A (BUF_X2)
+    29   64.4546    0.0715    0.0990    0.4842 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/place768/Z (BUF_X2)
+                    0.0727    0.0101    0.4943 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/place767/A (BUF_X1)
+    18   34.1436    0.0778    0.1102    0.6045 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/place767/Z (BUF_X1)
+                    0.0778    0.0017    0.6062 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_664_/B2 (AOI21_X1)
+     1    3.5832    0.0186    0.0298    0.6360 v GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_664_/ZN (AOI21_X1)
+                    0.0186    0.0003    0.6363 v GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_665_/A2 (NOR2_X1)
+     1    2.7215    0.0219    0.0372    0.6735 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_665_/ZN (NOR2_X1)
+                    0.0219    0.0001    0.6736 ^ place655/A (BUF_X1)
+     4   13.4774    0.0319    0.0535    0.7271 ^ place655/Z (BUF_X1)
+                    0.0321    0.0026    0.7297 ^ route_request_inst/GEN_ROUTE[9].route_calc/_13_/A (INV_X1)
+     3    6.1380    0.0126    0.0196    0.7493 v route_request_inst/GEN_ROUTE[9].route_calc/_13_/ZN (INV_X1)
+                    0.0126    0.0005    0.7498 v route_request_inst/GEN_ROUTE[9].route_calc/_18_/B1 (AOI22_X1)
+     2    4.3471    0.0368    0.0560    0.8058 ^ route_request_inst/GEN_ROUTE[9].route_calc/_18_/ZN (AOI22_X1)
+                    0.0368    0.0001    0.8058 ^ route_request_inst/GEN_ROUTE[9].route_calc/_21_/A (OAI211_X1)
+     3    5.4567    0.0249    0.0469    0.8527 v route_request_inst/GEN_ROUTE[9].route_calc/_21_/ZN (OAI211_X1)
+                    0.0249    0.0002    0.8529 v route_request_inst/GEN_ROUTE[9].route_calc/_24_/B1 (OAI22_X1)
+     1    2.1537    0.0322    0.0471    0.9000 ^ route_request_inst/GEN_ROUTE[9].route_calc/_24_/ZN (OAI22_X1)
+                    0.0322    0.0001    0.9001 ^ route_request_inst/_184_/A1 (NAND2_X1)
+     1    2.4554    0.0125    0.0196    0.9197 v route_request_inst/_184_/ZN (NAND2_X1)
+                    0.0125    0.0001    0.9199 v route_request_inst/_186_/B1 (AOI21_X1)
+    13   31.0625    0.1524    0.1748    1.0947 ^ route_request_inst/_186_/ZN (AOI21_X1)
+                    0.1525    0.0026    1.0972 ^ route_reservation_inst/_0798_/B (XNOR2_X1)
+     1    1.9187    0.0340    0.0288    1.1260 v route_reservation_inst/_0798_/ZN (XNOR2_X1)
+                    0.0340    0.0001    1.1261 v route_reservation_inst/_0801_/B (OAI211_X1)
+     1    2.2918    0.0260    0.0372    1.1633 ^ route_reservation_inst/_0801_/ZN (OAI211_X1)
+                    0.0260    0.0001    1.1634 ^ route_reservation_inst/_0802_/A3 (NOR3_X1)
+     1    1.6662    0.0103    0.0145    1.1778 v route_reservation_inst/_0802_/ZN (NOR3_X1)
+                    0.0103    0.0001    1.1779 v route_reservation_inst/_0807_/A4 (OR4_X1)
+     1    2.0203    0.0177    0.1174    1.2953 v route_reservation_inst/_0807_/ZN (OR4_X1)
+                    0.0177    0.0001    1.2953 v route_reservation_inst/_0809_/A3 (NOR4_X1)
+     1    1.4747    0.0400    0.0749    1.3702 ^ route_reservation_inst/_0809_/ZN (NOR4_X1)
+                    0.0400    0.0001    1.3702 ^ _14_/A2 (AND2_X1)
+     2    7.1244    0.0195    0.0532    1.4235 ^ _14_/ZN (AND2_X1)
+                    0.0195    0.0008    1.4243 ^ switch_allocator_inst/_0936_/A (INV_X1)
+     2    2.6614    0.0071    0.0113    1.4356 v switch_allocator_inst/_0936_/ZN (INV_X1)
+                    0.0071    0.0001    1.4356 v switch_allocator_inst/_0971_/A (MUX2_X1)
+     2    3.5449    0.0120    0.0617    1.4974 v switch_allocator_inst/_0971_/Z (MUX2_X1)
+                    0.0120    0.0001    1.4975 v switch_allocator_inst/_0989_/A (AOI221_X1)
+     4    6.7677    0.0764    0.1119    1.6095 ^ switch_allocator_inst/_0989_/ZN (AOI221_X1)
+                    0.0764    0.0002    1.6096 ^ switch_allocator_inst/_0993_/B2 (AOI22_X1)
+     5   12.6593    0.0354    0.0632    1.6728 v switch_allocator_inst/_0993_/ZN (AOI22_X1)
+                    0.0354    0.0005    1.6734 v switch_allocator_inst/_1325_/B (XNOR2_X1)
+     2    2.6163    0.0283    0.0535    1.7268 v switch_allocator_inst/_1325_/ZN (XNOR2_X1)
+                    0.0283    0.0000    1.7269 v switch_allocator_inst/_1326_/A4 (AND4_X1)
+     2    5.1437    0.0105    0.0554    1.7822 v switch_allocator_inst/_1326_/ZN (AND4_X1)
+                    0.0105    0.0003    1.7825 v switch_allocator_inst/_1361_/B2 (AOI221_X1)
+     4    7.5969    0.0821    0.1246    1.9071 ^ switch_allocator_inst/_1361_/ZN (AOI221_X1)
+                    0.0821    0.0002    1.9073 ^ switch_allocator_inst/_1367_/A (OAI211_X1)
+     2    3.4904    0.0259    0.0504    1.9577 v switch_allocator_inst/_1367_/ZN (OAI211_X1)
+                    0.0259    0.0001    1.9578 v switch_allocator_inst/_1371_/B1 (OAI221_X1)
+     6   11.4035    0.0799    0.1022    2.0600 ^ switch_allocator_inst/_1371_/ZN (OAI221_X1)
+                    0.0799    0.0004    2.0604 ^ switch_allocator_inst/_1384_/A2 (NOR3_X1)
+     1    1.4028    0.0180    0.0136    2.0740 v switch_allocator_inst/_1384_/ZN (NOR3_X1)
+                    0.0180    0.0000    2.0740 v switch_allocator_inst/_1386_/A2 (OR3_X1)
+     1    2.5532    0.0141    0.0820    2.1560 v switch_allocator_inst/_1386_/ZN (OR3_X1)
+                    0.0141    0.0001    2.1561 v switch_allocator_inst/_1387_/B (AOI211_X1)
+     5   11.7661    0.1055    0.1443    2.3004 ^ switch_allocator_inst/_1387_/ZN (AOI211_X1)
+                    0.1055    0.0012    2.3016 ^ switch_allocator_inst/_1537_/A2 (OAI222_X1)
+     6   10.5100    0.0523    0.0912    2.3928 v switch_allocator_inst/_1537_/ZN (OAI222_X1)
+                    0.0523    0.0003    2.3931 v switch_allocator_inst/_1538_/A2 (NOR2_X1)
+    11   23.2904    0.1113    0.1532    2.5463 ^ switch_allocator_inst/_1538_/ZN (NOR2_X1)
+                    0.1113    0.0012    2.5476 ^ switch_allocator_inst/_1660_/A1 (OAI22_X1)
+     8   20.9882    0.0561    0.0914    2.6390 v switch_allocator_inst/_1660_/ZN (OAI22_X1)
+                    0.0561    0.0011    2.6402 v switch_allocator_inst/_1672_/A2 (OR3_X2)
+    21   56.8017    0.0373    0.1276    2.7678 v switch_allocator_inst/_1672_/ZN (OR3_X2)
+                    0.0405    0.0113    2.7791 v crossbar_inst/_1936_/A (INV_X1)
+     2    3.2384    0.0164    0.0295    2.8087 ^ crossbar_inst/_1936_/ZN (INV_X1)
+                    0.0164    0.0001    2.8087 ^ crossbar_inst/_2128_/A1 (NOR2_X1)
+     4    6.1238    0.0255    0.0174    2.8262 v crossbar_inst/_2128_/ZN (NOR2_X1)
+                    0.0255    0.0001    2.8263 v crossbar_inst/_3247_/A3 (NAND3_X1)
+    14   39.3680    0.0928    0.1154    2.9417 ^ crossbar_inst/_3247_/ZN (NAND3_X1)
+                    0.0928    0.0008    2.9424 ^ crossbar_inst/_3254_/A4 (NAND4_X2)
+    14   34.8002    0.0668    0.0993    3.0417 v crossbar_inst/_3254_/ZN (NAND4_X2)
+                    0.0674    0.0081    3.0498 v crossbar_inst/place501/A (BUF_X1)
+    19   43.9370    0.0452    0.0987    3.1485 v crossbar_inst/place501/Z (BUF_X1)
+                    0.0481    0.0131    3.1616 v crossbar_inst/_3505_/B1 (OAI221_X1)
+     1   17.2695    0.1059    0.1408    3.3024 ^ crossbar_inst/_3505_/ZN (OAI221_X1)
+                    0.1059    0.0025    3.3049 ^ crossbar_inst/_3506_/B2 (OAI21_X1)
+     1    3.1486    0.0294    0.0345    3.3394 v crossbar_inst/_3506_/ZN (OAI21_X1)
+                    0.0294    0.0002    3.3396 v crossbar_inst/_3507_/B (MUX2_X1)
+     1   11.6429    0.0203    0.0855    3.4252 v crossbar_inst/_3507_/Z (MUX2_X1)
+                    0.0203    0.0014    3.4265 v out_data[105] (out)
+                                        3.4265   data arrival time
+
+                              5.0000    5.0000   clock core_clk (rise edge)
+                              0.0000    5.0000   clock network delay (propagated)
+                             -0.1000    4.9000   clock uncertainty
+                              0.0000    4.9000   clock reconvergence pessimism
+                             -0.5000    4.4000   output external delay
+                                        4.4000   data required time
+-------------------------------------------------------------------------------------
+                                        4.4000   data required time
+                                       -3.4265   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.9735   slack (MET)
+
+
+===== FINAL HOLD TIMING =====
+Startpoint: GEN_INPUT_BUFFERS[1].input_buffer_inst/vc1_fifo/_962_
+            (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: GEN_INPUT_BUFFERS[1].input_buffer_inst/vc1_fifo/_962_
+          (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.1957    0.1957   clock network delay (propagated)
+   0.0000    0.1957 ^ GEN_INPUT_BUFFERS[1].input_buffer_inst/vc1_fifo/_962_/CK (DFF_X1)
+   0.0699    0.2656 ^ GEN_INPUT_BUFFERS[1].input_buffer_inst/vc1_fifo/_962_/QN (DFF_X1)
+   0.0158    0.2814 v GEN_INPUT_BUFFERS[1].input_buffer_inst/vc1_fifo/_781_/ZN (OAI21_X1)
+   0.0279    0.3093 ^ GEN_INPUT_BUFFERS[1].input_buffer_inst/vc1_fifo/_782_/ZN (AOI21_X1)
+   0.0000    0.3093 ^ GEN_INPUT_BUFFERS[1].input_buffer_inst/vc1_fifo/_962_/D (DFF_X1)
+             0.3093   data arrival time
+
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.1957    0.1957   clock network delay (propagated)
+   0.1000    0.2957   clock uncertainty
+   0.0000    0.2957   clock reconvergence pessimism
+             0.2957 ^ GEN_INPUT_BUFFERS[1].input_buffer_inst/vc1_fifo/_962_/CK (DFF_X1)
+   0.0129    0.3086   library hold time
+             0.3086   data required time
+-------------------------------------------------------------
+             0.3086   data required time
+            -0.3093   data arrival time
+-------------------------------------------------------------
+             0.0007   slack (MET)
+
+
+Startpoint: GEN_INPUT_BUFFERS[2].input_buffer_inst/vc0_fifo/_962_
+            (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: GEN_INPUT_BUFFERS[2].input_buffer_inst/vc0_fifo/_962_
+          (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.1905    0.1905   clock network delay (propagated)
+   0.0000    0.1905 ^ GEN_INPUT_BUFFERS[2].input_buffer_inst/vc0_fifo/_962_/CK (DFF_X1)
+   0.0687    0.2592 ^ GEN_INPUT_BUFFERS[2].input_buffer_inst/vc0_fifo/_962_/QN (DFF_X1)
+   0.0159    0.2751 v GEN_INPUT_BUFFERS[2].input_buffer_inst/vc0_fifo/_781_/ZN (OAI21_X1)
+   0.0281    0.3032 ^ GEN_INPUT_BUFFERS[2].input_buffer_inst/vc0_fifo/_782_/ZN (AOI21_X1)
+   0.0000    0.3033 ^ GEN_INPUT_BUFFERS[2].input_buffer_inst/vc0_fifo/_962_/D (DFF_X1)
+             0.3033   data arrival time
+
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.1905    0.1905   clock network delay (propagated)
+   0.1000    0.2905   clock uncertainty
+   0.0000    0.2905   clock reconvergence pessimism
+             0.2905 ^ GEN_INPUT_BUFFERS[2].input_buffer_inst/vc0_fifo/_962_/CK (DFF_X1)
+   0.0118    0.3023   library hold time
+             0.3023   data required time
+-------------------------------------------------------------
+             0.3023   data required time
+            -0.3033   data arrival time
+-------------------------------------------------------------
+             0.0010   slack (MET)
+
+
+Startpoint: GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_962_
+            (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_962_
+          (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.1968    0.1968   clock network delay (propagated)
+   0.0000    0.1968 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_962_/CK (DFF_X1)
+   0.0698    0.2666 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_962_/QN (DFF_X1)
+   0.0158    0.2823 v GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_781_/ZN (OAI21_X1)
+   0.0282    0.3106 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_782_/ZN (AOI21_X1)
+   0.0000    0.3106 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_962_/D (DFF_X1)
+             0.3106   data arrival time
+
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.1968    0.1968   clock network delay (propagated)
+   0.1000    0.2968   clock uncertainty
+   0.0000    0.2968   clock reconvergence pessimism
+             0.2968 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc1_fifo/_962_/CK (DFF_X1)
+   0.0128    0.3096   library hold time
+             0.3096   data required time
+-------------------------------------------------------------
+             0.3096   data required time
+            -0.3106   data arrival time
+-------------------------------------------------------------
+             0.0010   slack (MET)
+
+
+Startpoint: GEN_INPUT_BUFFERS[2].input_buffer_inst/vc1_fifo/_962_
+            (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: GEN_INPUT_BUFFERS[2].input_buffer_inst/vc1_fifo/_962_
+          (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.1934    0.1934   clock network delay (propagated)
+   0.0000    0.1934 ^ GEN_INPUT_BUFFERS[2].input_buffer_inst/vc1_fifo/_962_/CK (DFF_X1)
+   0.0696    0.2630 ^ GEN_INPUT_BUFFERS[2].input_buffer_inst/vc1_fifo/_962_/QN (DFF_X1)
+   0.0158    0.2788 v GEN_INPUT_BUFFERS[2].input_buffer_inst/vc1_fifo/_781_/ZN (OAI21_X1)
+   0.0281    0.3069 ^ GEN_INPUT_BUFFERS[2].input_buffer_inst/vc1_fifo/_782_/ZN (AOI21_X1)
+   0.0000    0.3069 ^ GEN_INPUT_BUFFERS[2].input_buffer_inst/vc1_fifo/_962_/D (DFF_X1)
+             0.3069   data arrival time
+
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.1934    0.1934   clock network delay (propagated)
+   0.1000    0.2934   clock uncertainty
+   0.0000    0.2934   clock reconvergence pessimism
+             0.2934 ^ GEN_INPUT_BUFFERS[2].input_buffer_inst/vc1_fifo/_962_/CK (DFF_X1)
+   0.0124    0.3058   library hold time
+             0.3058   data required time
+-------------------------------------------------------------
+             0.3058   data required time
+            -0.3069   data arrival time
+-------------------------------------------------------------
+             0.0012   slack (MET)
+
+
+Startpoint: GEN_INPUT_BUFFERS[4].input_buffer_inst/vc0_fifo/_962_
+            (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: GEN_INPUT_BUFFERS[4].input_buffer_inst/vc0_fifo/_962_
+          (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.1933    0.1933   clock network delay (propagated)
+   0.0000    0.1933 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc0_fifo/_962_/CK (DFF_X1)
+   0.0694    0.2626 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc0_fifo/_962_/QN (DFF_X1)
+   0.0157    0.2784 v GEN_INPUT_BUFFERS[4].input_buffer_inst/vc0_fifo/_781_/ZN (OAI21_X1)
+   0.0286    0.3070 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc0_fifo/_782_/ZN (AOI21_X1)
+   0.0000    0.3070 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc0_fifo/_962_/D (DFF_X1)
+             0.3070   data arrival time
+
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.1933    0.1933   clock network delay (propagated)
+   0.1000    0.2933   clock uncertainty
+   0.0000    0.2933   clock reconvergence pessimism
+             0.2933 ^ GEN_INPUT_BUFFERS[4].input_buffer_inst/vc0_fifo/_962_/CK (DFF_X1)
+   0.0126    0.3058   library hold time
+             0.3058   data required time
+-------------------------------------------------------------
+             0.3058   data required time
+            -0.3070   data arrival time
+-------------------------------------------------------------
+             0.0012   slack (MET)
+
+
+===== FINAL TIMING SUMMARY =====
+worst slack max 0.9682
+tns max 0.0000
+worst slack min 0.0007
+tns min 0.0000
+===== FINAL POWER ESTIMATION =====
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             2.41e-03   2.52e-04   1.12e-04   2.77e-03  21.0%
+Combinational          3.82e-03   5.33e-03   2.16e-04   9.37e-03  70.9%
+Clock                  3.96e-04   6.73e-04   7.81e-06   1.08e-03   8.1%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  6.63e-03   6.25e-03   3.35e-04   1.32e-02 100.0%
+                          50.1%      47.3%       2.5%
+===== FINAL DESIGN AREA =====
+Design area 16993 um^2 35% utilization.
+===== FINAL PLACEMENT CHECK =====
+===== FINAL POWER GRID CHECK =====
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0040] All shapes on net VSS are connected.
+===== ROUTING CONNECTIVITY =====
+PASS: Design is routed
+===== FINAL DESIGN STATISTICS =====
+Instances: 10227
+Nets: 11344
+Die area: _d0b945b2ce700000_p_odb__Rect
+Core area: _602d78b2ce700000_p_odb__Rect
+===== FINAL ANALYSIS COMPLETE =====

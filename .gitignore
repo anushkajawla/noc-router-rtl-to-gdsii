@@ -23,3 +23,35 @@ reports/index.html
 # Generated physical design outputs
 physical_design/results/
 physical_design/reports/
+
+# Generated synthesis artifacts
+*.out
+*.vcd
+*.fst
+*.vvp
+*.pyc
+__pycache__/
+
+# Intermediate physical design databases
+*.odb
+*.def
+*.spef
+*.route.guide
+*.gds
+*.gdsii
+
+# Generated backend directories
+physical_design/**/logs/
+physical_design/**/results/
+physical_design/**/reports/
+
+# Intermediate synthesis experiments
+/synthesis/allocator_optimized/
+/synthesis/rr_encoder_comparison/
+/synthesis/stage2_comparison/
+
+# Local tool configuration
+*.gtkw
+*.swp
+
+# Publish only the verified final GDSII

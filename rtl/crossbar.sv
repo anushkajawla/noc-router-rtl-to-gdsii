@@ -6,32 +6,35 @@ module crossbar #(
     parameter NUM_VCS    = 2,
     parameter NUM_REQ    = NUM_PORTS * NUM_VCS
 )(
-    // Data at the head of each input virtual channel
     input  logic [NUM_REQ-1:0][DATA_WIDTH-1:0] vc_data,
-
-    // Allocation results from the switch allocator
     input  logic [NUM_REQ-1:0] vc_grant,
     input  logic [NUM_REQ-1:0][2:0] grant_out,
 
-    // Data delivered to each physical output
     output logic [NUM_PORTS-1:0][DATA_WIDTH-1:0] out_data,
     output logic [NUM_PORTS-1:0] out_valid
 );
 
-    integer i;
+    genvar p;
 
-    always @(*) begin
-        // Default: no output is transmitting
-        out_data  = '0;
-        out_valid = '0;
+    generate
+        for (p = 0; p < NUM_PORTS; p = p + 1) begin : GEN_OUTPUT
 
-        // Route every granted VC to its allocated output
-        for (i = 0; i < NUM_REQ; i = i + 1) begin
-            if (vc_grant[i] && (grant_out[i] < NUM_PORTS)) begin
-                out_data[grant_out[i]]  = vc_data[i];
-                out_valid[grant_out[i]] = 1'b1;
+            integer i;
+
+            always @(*) begin
+                out_data[p]  = '0;
+                out_valid[p] = 1'b0;
+
+                // Highest-index requester has priority.
+                for (i = 0; i < NUM_REQ; i = i + 1) begin
+                    if (vc_grant[i] && (grant_out[i] == p)) begin
+                        out_data[p]  = vc_data[i];
+                        out_valid[p] = 1'b1;
+                    end
+                end
             end
+
         end
-    end
+    endgenerate
 
 endmodule

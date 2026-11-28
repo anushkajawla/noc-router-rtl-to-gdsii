@@ -1,0 +1,122 @@
+
+========================================
+Running: fifo
+========================================
+Status: PASS
+Duration: 0s
+
+========================================
+Running: input_buffer
+========================================
+Status: PASS
+Duration: 0s
+
+========================================
+Running: input_buffer_edges
+========================================
+Status: PASS
+Duration: 0s
+
+========================================
+Running: routing_unit
+========================================
+Status: PASS
+Duration: 0s
+
+========================================
+Running: route_reservation
+========================================
+Status: PASS
+Duration: 0s
+
+========================================
+Running: route_request_unit
+========================================
+Status: PASS
+Duration: 0s
+
+========================================
+Running: round_robin_arbiter
+========================================
+Status: PASS
+Duration: 0s
+
+========================================
+Running: switch_allocator
+========================================
+Status: PASS
+Duration: 0s
+
+========================================
+Running: crossbar
+========================================
+Status: PASS
+Duration: 0s
+
+========================================
+Running: crossbar_param
+========================================
+Status: PASS
+Duration: 0s
+
+========================================
+Running: noc_router
+========================================
+Status: PASS
+Duration: 0s
+
+========================================
+Running: noc_router_multiflit
+========================================
+Status: PASS
+Duration: 0s
+
+========================================
+Running: noc_router_advanced
+========================================
+Status: PASS
+Duration: 0s
+
+========================================
+Running: noc_router_scoreboard
+========================================
+Status: PASS
+Duration: 0s
+
+========================================
+Running: noc_router_parallel_scoreboard
+========================================
+Status: PASS
+Duration: 0s
+
+========================================
+Running: noc_router_random
+========================================
+Status: PASS
+Duration: 0s
+
+========================================
+Running: noc_router_concurrent_random
+========================================
+Status: PASS
+Duration: 0s
+
+========================================
+Running: noc_router_random_multiflit
+========================================
+Status: PASS
+Duration: 0s
+
+========================================
+Running: noc_router_dual_vc_contention
+========================================
+Status: PASS
+Duration: 0s
+
+========================================
+REGRESSION SUMMARY
+========================================
+Total suites: 19
+Passed: 19
+Failed: 0
+Results: reports/results.tsv
